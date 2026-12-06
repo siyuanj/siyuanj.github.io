@@ -25,6 +25,7 @@ main:
     conference: "npj Structural Biology"
     conference_short: "npj Structural Biology"
     year: 2026
-    status: Accepted
+    status: Published
+    paper: https://doi.org/10.1038/s44511-026-00003-x
     code: https://github.com/JLU-WangXu/Structrace
     bibtex: /assets/files/structrace.bib

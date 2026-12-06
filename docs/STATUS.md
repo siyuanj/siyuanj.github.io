@@ -1,5 +1,19 @@
 # Project Status
 
+## 2026-12-05 19:25 EST (America/New_York) - StrucTrace 已发表：加论文链接、状态改为 Published
+
+- **用户要求**：npj 那篇已经录用，找到链接，把网站上的条目改了。
+- **链接来源（12-05 19:20 EST前后实测）**：Crossref 按题目检索到 DOI `10.1038/s44511-026-00003-x`，期刊 npj Structural Biology，卷1期1，文章号6，2026-12-03 在线，六位作者及顺序与网站一致，许可 CC BY-NC-ND 4.0。`https://doi.org/10.1038/s44511-026-00003-x` 跳到 `nature.com/articles/s44511-026-00003-x`，HTTP 200。WebSearch 两次（含 nature.com 限定）都还没收录这篇，只搜到 bioRxiv 预印本 `10.1101/2025.10.18.683214`。
+- **这次做了什么**：
+  - `_data/publications.yml`：StrucTrace 的 `status` 从 Accepted 改为 Published，新增 `paper:` DOI 链接。
+  - `_includes/publications.md`：新增可选字段 `paper`（绝对网址，不经 `relative_url`）。有它时题目链接到论文，链接排第一个按钮显示“Paper”；没有时行为不变（我的判断：用 DOI 链接，出版社改网址也不会失效）。
+  - `assets/files/structrace.bib`：去掉 `note = {Accepted}`，补卷、期、文章号、DOI、URL；题目改用期刊发表的写法（冒号后小写 a，`{Fourier}` 保留大写）。网页显示的题目没改。
+  - GPCR-Turbo 条目未动。
+- **现在真实状态 / 本次验证**：用 `/Volumes/Work/10-5 website/.jekyll-gems` 构建（Jekyll 3.8.7）成功；`_site/index.html` 和 `_site/publications/index.html` 中 StrucTrace 题目链接到 DOI，按钮依次为 Paper、Code、BibTeX，状态 Published；GPCR-Turbo 仍为 Accepted、无题目链接。`git diff --check` 通过。没有在浏览器里看效果（只多一个沿用原样式的按钮）。push 前状态见 git log。
+- **卡在哪 / 下一步**：push 前先问用户（网站对外公开）。
+- **还没验证的**：浏览器外观和手机宽度；`assets/files/CV_public.pdf` 里 StrucTrace 应该还写着 Accepted，CV 源文件在 MacBook，这次没改。
+- **要用户定的**：是否 push；CV 是否跟着更新。
+
 ## 2026-11-19 04:37 EST (America/New_York) - Scholar 图标换成 Google 官方彩色标志
 
 - **用户要求**：上一版图标看着像自己画的，要搜现成的Scholar图标来用。

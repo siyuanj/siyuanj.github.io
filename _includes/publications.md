@@ -11,11 +11,12 @@
     </div>
     <div class="publication-details">
       <h3 class="publication-title">
-        {% if publication.pdf %}<a href="{{ publication.pdf | relative_url }}">{{ publication.title | escape }}</a>{% else %}{{ publication.title | escape }}{% endif %}
+        {% if publication.paper %}<a href="{{ publication.paper }}">{{ publication.title | escape }}</a>{% elsif publication.pdf %}<a href="{{ publication.pdf | relative_url }}">{{ publication.title | escape }}</a>{% else %}{{ publication.title | escape }}{% endif %}
       </h3>
       <div class="publication-authors">{{ publication.authors | markdownify }}</div>
       <p class="publication-venue"><abbr title="{{ publication.conference | escape }}">{{ publication.conference_short | escape }} {{ publication.year }}</abbr><span class="publication-status">{{ publication.status | escape }}</span></p>
       <div class="publication-links">
+        {% if publication.paper %}<a class="publication-link" href="{{ publication.paper }}">Paper</a>{% endif %}
         {% if publication.arxiv %}<a class="publication-link" href="{{ publication.arxiv }}">arXiv</a>{% endif %}
         {% if publication.pdf %}<a class="publication-link" href="{{ publication.pdf | relative_url }}">PDF</a>{% endif %}
         {% if publication.code %}<a class="publication-link" href="{{ publication.code }}">Code</a>{% endif %}
