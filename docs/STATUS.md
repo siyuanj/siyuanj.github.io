@@ -1,5 +1,21 @@
 # Project Status
 
+## 2026-12-07 04:26 EST (America/New_York) - StrucTrace 更新推上线；BIBM 论文集还查不到
+
+- **用户要求**：npj 文章上线了，更新网站；BIBM 的也一样。
+- **这次做了什么**：
+  - 把 12-05 已在本地提交、没有 push 的 `4640c0c`（StrucTrace 改 Published、加 DOI 链接）推到 `origin/main`。push 前 `git pull --rebase` 显示本地已是最新，远端没有新提交。用户要求更新网站，按仓库规则 push，没有再问（我的判断）。
+  - 没改代码和数据。GPCR-Turbo（BIBM）条目保持 Accepted，没有加链接，原因见下。
+  - `/Volumes/Work/10-5 website/.claude/launch.json` 的预览路径改为本会话 scratchpad 里的 `site-preview`（下次会话又会失效，需要重新复制 `_site` 并改路径）。
+- **现在真实状态 / 本次验证**：
+  - npj DOI `10.1038/s44511-026-00003-x` 复核：跳转到 nature.com 文章页，HTTP 200（12-07 04:10 EST 前后）。
+  - 内置浏览器打开 12-05 构建的 `_site`（scratchpad 副本）的 publications 页面：StrucTrace 题目链接到 DOI，按钮依次为 Paper、Code、BibTeX，状态 Published。宽 375px 时页面宽度 375、无横向滚动。控制台没有报错。
+  - Pages 运行 `47789846488`（head `4640c0c`）成功（09:26:42 UTC 完成）。随后用 curl 查线上：publications 页面里 DOI 出现 2 次；首页两篇的状态依次是 Accepted（GPCR-Turbo）、Published（StrucTrace）；`assets/files/structrace.bib` 已带 DOI。
+  - BIBM 2026 会议 12 月 1–4 日刚开完（Dallas）。12-07 04:00–04:20 EST 查了下面几处，都没有 GPCR-Turbo：IEEE Xplore 按题目或 "GPCR-Turbo" 搜索、IEEE CSDL 搜索、Crossref API、WebSearch（extended）、BIBM 官网（ieeebibm.org 和 2026 会议主页，只写系列论文集收录在 Xplore）。用户 Scholar 主页上的 GPCR-Turbo 是手动加的，会议栏写 "accepted"，没有链接。Gmail（siyuanjiang67 账号）近 21 天也没有相关通知。
+- **卡在哪 / 下一步**：BIBM 缺正式链接。用户给出 Xplore 链接或 DOI 后：`_data/publications.yml` 的 GPCR-Turbo 加 `paper:`、状态改 Published；`assets/files/gpcr-turbo.bib` 从 `@unpublished` 改为 `@inproceedings`，补 booktitle、页码、DOI。历年 BIBM 论文集一般会后几周才上 Xplore（未逐年核实）。
+- **还没验证的**：`assets/files/CV_public.pdf` 中两篇都还写着 Accepted（本次用 pdftotext 确认）。CV 源文件在 MacBook，没改。
+- **要用户定的**：BIBM 的链接（Xplore 或 DOI），或者论文集出来前是否先把状态改成别的说法；CV 是否跟着更新。
+
 ## 2026-12-05 19:25 EST (America/New_York) - StrucTrace 已发表：加论文链接、状态改为 Published
 
 - **用户要求**：npj 那篇已经录用，找到链接，把网站上的条目改了。
